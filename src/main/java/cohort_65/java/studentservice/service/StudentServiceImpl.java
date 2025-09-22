@@ -32,13 +32,13 @@ public class StudentServiceImpl implements StudentService{
     @Override
     public StudentDto removeStudent(int id) {
         Student student = studentRepository.findById(id).orElseThrow(StudentNotFoundException::new);
-        // TODO: Implement remove
+        // TODO: Implement removeStudent method
         return null;
     }
 
     @Override
     public StudentDto updateStudent(UpdateStudentDto updateStudent, int id) {
         Student student = studentRepository.findById(id).orElseThrow(StudentNotFoundException::new);
-        return new StudentDto(student.getId(), student.getName());
+        return new StudentDto(id, student.getName(), updateStudent);
     }
 }

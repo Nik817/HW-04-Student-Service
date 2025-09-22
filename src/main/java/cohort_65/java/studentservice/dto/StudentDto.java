@@ -10,5 +10,8 @@ import lombok.NoArgsConstructor;
 public class StudentDto {
     Integer id;
     String name;
+    String updateName;
 
+    public StudentDto(int id, String name, UpdateStudentDto updateStudent) {
+    }
 }

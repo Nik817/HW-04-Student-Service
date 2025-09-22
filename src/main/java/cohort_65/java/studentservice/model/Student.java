@@ -12,8 +12,10 @@ public class Student {
     private Integer id;
     @Setter
     private String name;
+    private String firstName;
+    private String lastName;
 
     //TODO
     // String firstName
-    // Strinf lastName
+    // String lastName
 }
