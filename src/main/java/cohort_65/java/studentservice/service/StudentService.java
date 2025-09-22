@@ -11,5 +11,5 @@ public interface StudentService {
 
     StudentDto removeStudent(int id);
 
-    StudentDto updateStudent(UpdateStudentDto updateStudent, int id);
+    StudentDto updateStudent(int id, String firstName, String lastName);
 }

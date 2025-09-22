@@ -9,9 +9,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class StudentDto {
     Integer id;
-    String name;
-    String updateName;
-
-    public StudentDto(int id, String name, UpdateStudentDto updateStudent) {
-    }
+    String firstName;
+    String lastName;
 }

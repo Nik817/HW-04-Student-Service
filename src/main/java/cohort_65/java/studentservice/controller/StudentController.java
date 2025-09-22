@@ -28,8 +28,9 @@ public class StudentController {
     }
 
     @PutMapping("/student/{id}")
-    public StudentDto updateStudent(@RequestBody UpdateStudentDto updateStudent,
-                                    @PathVariable int id) {
-        return studentService.updateStudent(updateStudent, id);
+    public StudentDto updateStudent(@PathVariable int id,
+                                    @RequestParam String firstName,
+                                    @RequestParam String lastName) {
+        return studentService.updateStudent(id, firstName, lastName);
     }
 }

@@ -11,11 +11,12 @@ import lombok.Setter;
 public class Student {
     private Integer id;
     @Setter
-    private String name;
     private String firstName;
     private String lastName;
 
-    //TODO
-    // String firstName
-    // String lastName
+    public Student(Integer id, String firstName) {
+    }
+
+    public void setLastName(String lastName) {
+    }
 }

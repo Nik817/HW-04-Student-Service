@@ -9,16 +9,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-public class StudentServiceImpl implements StudentService{
+public class StudentServiceImpl implements StudentService {
     @Autowired
     StudentRepository studentRepository;
 
     @Override
     public boolean addStudent(NewStudentDto newStudent) {
-        if(studentRepository.findById(newStudent.getId()).isPresent()){
+        if (studentRepository.findById(newStudent.getId()).isPresent()) {
             return false;
         }
-        Student student = new Student(newStudent.getId(), newStudent.getName());
+        Student student = new Student(newStudent.getId(), newStudent.getFirstName());
         studentRepository.save(student);
         return true;
     }
@@ -26,19 +26,26 @@ public class StudentServiceImpl implements StudentService{
     @Override
     public StudentDto findStudent(int id) {
         Student student = studentRepository.findById(id).orElseThrow(StudentNotFoundException::new);
-        return new StudentDto(student.getId(), student.getName());
+        return new StudentDto(student.getId(), student.getFirstName(), student.getLastName());
     }
 
     @Override
     public StudentDto removeStudent(int id) {
         Student student = studentRepository.findById(id).orElseThrow(StudentNotFoundException::new);
-        // TODO: Implement removeStudent method
-        return null;
+        studentRepository.deleteById(id);
+        return new StudentDto(student.getId(), student.getFirstName(), student.getLastName());
     }
 
     @Override
-    public StudentDto updateStudent(UpdateStudentDto updateStudent, int id) {
+    public StudentDto updateStudent(int id, String firstName, String lastName) {
         Student student = studentRepository.findById(id).orElseThrow(StudentNotFoundException::new);
-        return new StudentDto(id, student.getName(), updateStudent);
+
+        // Обновляем имя и фамилию
+        student.setFirstName(firstName);
+        student.setLastName(lastName);
+
+        studentRepository.save(student); // Сохраняем обновлённого студента
+
+        return new StudentDto(student.getId(), student.getFirstName(), student.getLastName());
     }
 }
